@@ -22,8 +22,8 @@ export default function Process() {
           ))}
         </div>
         <div className="process-grid">
-          {process.map((step) => (
-            <Reveal key={step.no} className="step-cell">
+          {process.map((step, n) => (
+            <Reveal key={step.no} className="step-cell" i={n}>
               <div className="step-cell__no">{step.no}</div>
               <h3 className="step-cell__title">{step.title}</h3>
               <p className="step-cell__desc">{step.desc}</p>

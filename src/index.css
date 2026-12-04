@@ -100,17 +100,46 @@ h3 {
   }
 }
 
-/* Scroll reveal */
+/* Hero entrance. Every one of these fills backwards only and has no `to`
+   frame, so once it finishes nothing is left overriding the element's own
+   styles (hover transforms, the tilt on cards, and so on). */
+@keyframes heroLine {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes heroWipe {
+  from {
+    background-position: 100% 0;
+  }
+}
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Scroll reveal. An animation rather than a transition, so a stagger delay
+   (--i, set per item) applies to the reveal alone and never to hover. */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  animation: revealUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
 }
 
 /* ---------- Layout ---------- */
@@ -307,13 +336,16 @@ h3 {
   height: 100%;
   display: block;
   pointer-events: none;
+  animation: heroFade 1.6s ease backwards;
 }
 .hero__token {
   position: absolute;
   font-family: var(--font-mono);
   font-size: 13px;
   color: rgba(107, 100, 86, 0.44);
-  animation: floatTok 8s ease-in-out infinite;
+  animation:
+    floatTok var(--dur, 8s) ease-in-out var(--delay, 0s) infinite,
+    heroFade 1.2s ease 0.9s backwards;
   pointer-events: none;
   user-select: none;
 }
@@ -363,6 +395,56 @@ h3 {
 .hero__title .accent {
   color: var(--rust);
 }
+/* Clipping mask for one headline line. The padding (cancelled by the margin)
+   gives the glyphs room: with line-height 0.9 and negative tracking their ink
+   reaches just past the line box and would otherwise be shaved off. */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.06em;
+  margin: -0.08em -0.06em;
+}
+.hero__line-in {
+  display: block;
+  animation: heroLine 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.11s);
+}
+/* "SCALES." lands in ink, then rust wipes across it left to right. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__title .accent {
+    background: linear-gradient(90deg, var(--rust) 50%, var(--ink) 50%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroWipe 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.8s backwards;
+  }
+  .hero__title .accent::selection {
+    -webkit-text-fill-color: var(--cream-hi);
+  }
+}
+.hero__meta,
+.hero__lead,
+.hero__actions,
+.hero__badges,
+.hero__grid > .term {
+  animation: heroRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.hero__meta {
+  animation-delay: 0.05s;
+}
+.hero__grid > .term {
+  animation-duration: 0.9s;
+  animation-delay: 0.4s;
+}
+.hero__lead {
+  animation-delay: 0.5s;
+}
+.hero__actions {
+  animation-delay: 0.6s;
+}
+.hero__badges {
+  animation-delay: 0.7s;
+}
 .hero__lead {
   max-width: 500px;
   font-size: clamp(17px, 2vw, 20px);
@@ -408,6 +490,7 @@ h3 {
   align-items: center;
   gap: 8px;
   color: var(--faint);
+  animation: heroFade 0.8s ease 1.3s backwards;
 }
 .scroll-hint span:first-child {
   font-family: var(--font-mono);
@@ -525,10 +608,7 @@ h3 {
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 34px 30px 38px;
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease,
-    background 0.3s ease;
+  transition: background 0.3s ease;
 }
 .svc-cell:hover {
   background: var(--cream-card);
@@ -645,7 +725,6 @@ h3 {
   overflow: hidden;
   transform-style: preserve-3d;
   transition:
-    opacity 0.7s ease,
     transform 0.2s ease,
     box-shadow 0.3s ease;
 }
@@ -748,7 +827,6 @@ h3 {
   border: 1px solid var(--line-2);
   padding: 30px 30px 34px;
   transition:
-    opacity 0.7s ease,
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
@@ -850,6 +928,21 @@ h3 {
 .stat:hover {
   transform: translateY(-6px);
   box-shadow: 0 22px 44px rgba(60, 40, 25, 0.18);
+}
+.why-grid.is-visible .stat {
+  animation: revealUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.why-grid.is-visible .stat:nth-child(1) {
+  animation-delay: 0.15s;
+}
+.why-grid.is-visible .stat:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.why-grid.is-visible .stat:nth-child(3) {
+  animation-delay: 0.29s;
+}
+.why-grid.is-visible .stat:nth-child(4) {
+  animation-delay: 0.36s;
 }
 .stat__value {
   font-family: var(--font-head);
@@ -1098,6 +1191,11 @@ h3 {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+  /* A lone 1fr track is minmax(auto, 1fr): without this it stretches to the
+     widest unbreakable child and pushes the whole column past the viewport. */
+  .hero__grid > * {
+    min-width: 0;
+  }
   .svc-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1166,6 +1264,15 @@ h3 {
     flex-direction: column;
     gap: 6px;
   }
+  /* "ARCHITECTURE" is one unbreakable word about 8.4x the font size wide, so
+     the size has to track the viewport for it to fit a phone. */
+  .hero__title {
+    font-size: clamp(30px, 10vw, 46px);
+  }
+  .term__body {
+    padding: 20px 18px 24px;
+    font-size: 13px;
+  }
   .svc-grid {
     grid-template-columns: 1fr;
   }
@@ -1203,12 +1310,15 @@ h3 {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    /* Without this a delayed entrance would still sit hidden for its delay
+       and then pop in. */
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
   }
   .reveal {
     opacity: 1;
-    transform: none;
   }
 }
 

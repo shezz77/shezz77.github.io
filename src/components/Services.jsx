@@ -1,4 +1,4 @@
-import Reveal from './Reveal'
+import Reveal, { staggerIndex } from './Reveal'
 import { services } from '../data'
 
 export default function Services() {
@@ -15,8 +15,8 @@ export default function Services() {
         </p>
       </Reveal>
       <div className="svc-grid">
-        {services.map((svc) => (
-          <Reveal key={svc.no} className="svc-cell">
+        {services.map((svc, n) => (
+          <Reveal key={svc.no} className="svc-cell" i={staggerIndex(n, 3)}>
             <div className="svc-cell__no">{svc.no}</div>
             <h3 className="svc-cell__title">{svc.title}</h3>
             <p className="svc-cell__desc">{svc.desc}</p>

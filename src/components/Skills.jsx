@@ -1,15 +1,15 @@
-import Reveal from './Reveal'
+import Reveal, { staggerIndex } from './Reveal'
 import { useInView } from '../hooks/useInView'
 import { competencies } from '../data'
 
-function CompetencyCard({ cat }) {
+function CompetencyCard({ cat, i = 0 }) {
   const [ref, inView] = useInView({ threshold: 0.2 })
 
   return (
     <div
       ref={ref}
-      className="reveal comp"
-      style={inView ? { opacity: 1, transform: 'none' } : undefined}
+      className={`reveal comp${inView ? ' is-visible' : ''}`}
+      style={i ? { '--i': i } : undefined}
     >
       <div className="comp__head">
         <span className="comp__no">{cat.no}</span>
@@ -46,8 +46,8 @@ export default function Skills() {
         </h2>
       </Reveal>
       <div className="skills-grid">
-        {competencies.map((cat) => (
-          <CompetencyCard key={cat.name} cat={cat} />
+        {competencies.map((cat, n) => (
+          <CompetencyCard key={cat.name} cat={cat} i={staggerIndex(n, 2)} />
         ))}
       </div>
     </section>

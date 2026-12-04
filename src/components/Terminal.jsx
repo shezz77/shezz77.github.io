@@ -40,7 +40,9 @@ export default function Terminal() {
       step()
     }
 
-    run()
+    // Hold the first keystroke until the hero entrance has brought the
+    // terminal on screen, so the opening command isn't typed unseen.
+    timer.current = setTimeout(run, 900)
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
