@@ -1,4 +1,4 @@
-import Reveal from './Reveal'
+import Reveal, { staggerIndex } from './Reveal'
 import EngCard from './EngCard'
 import { engagements } from '../data'
 
@@ -10,8 +10,8 @@ export default function Work() {
         <h2 className="section__title">Products I've architected and shipped.</h2>
       </Reveal>
       <div className="work-grid">
-        {engagements.map((eng) => (
-          <EngCard key={eng.client} eng={eng} />
+        {engagements.map((eng, n) => (
+          <EngCard key={eng.client} eng={eng} i={staggerIndex(n, 2)} />
         ))}
       </div>
     </section>

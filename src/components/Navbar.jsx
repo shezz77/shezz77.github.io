@@ -1,8 +1,10 @@
 import { useScrollNav } from '../hooks/useScrollNav'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 
-// Document order — useScrollSpy picks the last one scrolled past.
-const SECTIONS = ['services', 'process', 'work', 'book', 'scope', 'contact']
+// Every section in document order — useScrollSpy picks the last one scrolled
+// past. Sections without a nav link (skills, why, contact) still belong here:
+// leave one out and the link before it stays lit all the way through it.
+const SECTIONS = ['services', 'process', 'work', 'book', 'skills', 'why', 'scope', 'contact']
 
 export default function Navbar() {
   const scrolled = useScrollNav()

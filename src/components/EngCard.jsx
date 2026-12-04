@@ -4,7 +4,7 @@ import { useInView } from '../hooks/useInView'
 // A single engagement card with a cursor-following amber spotlight and a subtle
 // 3D tilt. Reveal-on-scroll is inlined (rather than via <Reveal>) so the same
 // DOM node carries both the intersection ref and the pointer handlers.
-export default function EngCard({ eng }) {
+export default function EngCard({ eng, i = 0 }) {
   const [inViewRef, inView] = useInView()
   const cardRef = useRef(null)
 
@@ -35,6 +35,7 @@ export default function EngCard({ eng }) {
     <div
       ref={setRef}
       className={`reveal eng-card${inView ? ' is-visible' : ''}`}
+      style={i ? { '--i': i } : undefined}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >

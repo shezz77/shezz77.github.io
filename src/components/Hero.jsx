@@ -17,8 +17,8 @@ export default function Hero() {
           style={{
             top: tok.top,
             left: tok.left,
-            animationDuration: tok.dur,
-            animationDelay: tok.delay,
+            '--dur': tok.dur,
+            '--delay': tok.delay,
           }}
         >
           {tok.label}
@@ -33,10 +33,18 @@ export default function Hero() {
 
         <div className="hero__grid">
           <div>
-            <h1 className="hero__title">
-              Architecture
-              <br />
-              that <span className="accent">scales.</span>
+            {/* Each line sits in its own clipping mask and rises into it on
+                load. The label keeps the heading one sentence for screen
+                readers, whatever the markup does. */}
+            <h1 className="hero__title" aria-label="Architecture that scales.">
+              <span className="hero__line">
+                <span className="hero__line-in">Architecture</span>
+              </span>
+              <span className="hero__line">
+                <span className="hero__line-in" style={{ '--i': 1 }}>
+                  that <span className="accent">scales.</span>
+                </span>
+              </span>
             </h1>
             <p className="hero__lead">
               Event-driven microservices, hardened pipelines, and the engineering leadership to
