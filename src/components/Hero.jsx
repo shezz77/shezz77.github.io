@@ -16,6 +16,7 @@ export default function Hero() {
           aria-hidden="true"
           style={{
             top: tok.top,
+            bottom: tok.bottom,
             left: tok.left,
             '--dur': tok.dur,
             '--delay': tok.delay,
@@ -33,6 +34,11 @@ export default function Hero() {
 
         <div className="hero__grid">
           <div>
+            <a href="#book" className="hero__chip">
+              <span className="hero__chip-tag">New book</span>
+              Build an IT Company with AI Agents
+              <span className="arr" aria-hidden="true">→</span>
+            </a>
             {/* Each line sits in its own clipping mask and rises into it on
                 load. The label keeps the heading one sentence for screen
                 readers, whatever the markup does. */}
@@ -53,7 +59,7 @@ export default function Hero() {
             </p>
             <div className="hero__actions">
               <a href="#contact" className="btn-primary">
-                Book a free call →
+                Book a free call <span className="arr" aria-hidden="true">→</span>
               </a>
               <a href="#work" className="btn-ghost">
                 Selected work
@@ -64,9 +70,6 @@ export default function Hero() {
                 <span className="dot" />
                 available for new engagements
               </span>
-              <a href="#book" className="hero__book">
-                New book: Build an IT Company with AI Agents →
-              </a>
               <span className="resume-dl">
                 Résumé:
                 <a href="/Shehzad_Aslam_Software_Architect_Resume.pdf" download>

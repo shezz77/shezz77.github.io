@@ -34,7 +34,7 @@ export default function Book() {
           </div>
           <div className="book__actions">
             <a href={book.href} className="btn-primary" target="_blank" rel="noopener noreferrer">
-              Get it on Kindle →
+              Get it on Kindle <span className="arr" aria-hidden="true">→</span>
             </a>
             <span className="book__meta">
               {book.format} · {book.published}

@@ -1,9 +1,11 @@
 import { useRef } from 'react'
 import { useInView } from '../hooks/useInView'
 
-// A single engagement card with a cursor-following amber spotlight and a subtle
-// 3D tilt. Reveal-on-scroll is inlined (rather than via <Reveal>) so the same
-// DOM node carries both the intersection ref and the pointer handlers.
+// A single engagement card with a cursor-following amber spotlight. It lifts
+// slightly on hover (CSS) but does not tilt: the cards are not links, and a
+// 3D tilt promised a click that went nowhere. Reveal-on-scroll is inlined
+// (rather than via <Reveal>) so the same DOM node carries both the
+// intersection ref and the pointer handler.
 export default function EngCard({ eng, i = 0 }) {
   const [inViewRef, inView] = useInView()
   const cardRef = useRef(null)
@@ -17,18 +19,8 @@ export default function EngCard({ eng, i = 0 }) {
     const el = cardRef.current
     if (!el) return
     const r = el.getBoundingClientRect()
-    const px = (e.clientX - r.left) / r.width
-    const py = (e.clientY - r.top) / r.height
-    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
-    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
-    const rx = (0.5 - py) * 7
-    const ry = (px - 0.5) * 7
-    el.style.transform = `perspective(820px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`
-  }
-
-  const onLeave = () => {
-    const el = cardRef.current
-    if (el) el.style.transform = ''
+    el.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`)
+    el.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`)
   }
 
   return (
@@ -37,7 +29,6 @@ export default function EngCard({ eng, i = 0 }) {
       className={`reveal eng-card${inView ? ' is-visible' : ''}`}
       style={i ? { '--i': i } : undefined}
       onMouseMove={onMove}
-      onMouseLeave={onLeave}
     >
       <span className="eng-card__glow" aria-hidden="true" />
       <span className="eng-card__ring" aria-hidden="true" />
