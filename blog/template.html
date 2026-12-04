@@ -23,6 +23,11 @@
   a:hover { color: #8F2A18; }
   ::selection { background: #BF3B24; color: #FCEFE6; }
   input, button, textarea { font-family: inherit; }
+  :focus-visible { outline: 2px solid #BF3B24; outline-offset: 3px; }
+  /* Cross-fade between Home, Blog and Now where the browser supports it. */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  /* The in-page section links drop out before the bar has to wrap. */
+  @media (max-width: 900px) { nav a.nav-page { display: none !important; } }
 
   @media (max-width: 900px) {
     [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
@@ -75,8 +80,12 @@
   <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:16px 40px; background:rgba(245,241,232,.94); backdrop-filter:blur(8px); border-bottom:1px solid #E1D8C7;">
     <a href="/" style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; letter-spacing:-.02em; text-transform:uppercase; color:#1B1712;">Shehzad Aslam</a>
     <div style="display:flex; gap:26px; align-items:center; font-family:'Archivo',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:#4A443A;">
-      <a href="/#services" style="color:inherit;">Services</a>
-      <a href="/#work" style="color:inherit;">Work</a>
+      <a href="/#services" class="nav-page" style="color:inherit;">Services</a>
+      <a href="/#process" class="nav-page" style="color:inherit;">Process</a>
+      <a href="/#work" class="nav-page" style="color:inherit;">Work</a>
+      <a href="/#book" class="nav-page" style="color:inherit;">Book</a>
+      <a href="/#scope" class="nav-page" style="color:inherit;">Scope it</a>
+      <a href="/now/" style="color:inherit;">Now</a>
       <a href="#" sc-camel-on-click="{{ goHome }}" style="color:#BF3B24;">Blog</a>
       <a href="/#contact" style="color:#FCEFE6; background:#BF3B24; padding:8px 16px;">Book a call</a>
     </div>

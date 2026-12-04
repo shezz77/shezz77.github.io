@@ -202,14 +202,15 @@ export const links = [
     label: 'Google Play Portfolio',
     href: 'https://play.google.com/store/apps/dev?id=7778733797981722910',
   },
-  { label: 'shezz77.se@gmail.com', href: 'mailto:shezz77.se@gmail.com' },
 ]
 
-// Floating monospace tokens scattered across the hero backdrop.
+// Floating monospace tokens in the hero backdrop. They sit in the bands the
+// hero copy never reaches (under the nav, above the fold line), in px, so they
+// cannot drift onto text when the copy re-centres at other viewport sizes.
 export const heroTokens = [
-  { label: 'event-driven', top: '20%', left: '5%', tone: 'rust', dur: '7s', delay: '0s' },
-  { label: 'Docker', top: '74%', left: '9%', tone: 'muted', dur: '9s', delay: '.8s' },
-  { label: 'Laravel', top: '16%', left: '42%', tone: 'muted', dur: '11s', delay: '.6s' },
+  { label: 'event-driven', top: '86px', left: '5%', tone: 'rust', dur: '7s', delay: '0s' },
+  { label: 'Docker', bottom: '34px', left: '9%', tone: 'muted', dur: '9s', delay: '.8s' },
+  { label: 'Laravel', top: '92px', left: '42%', tone: 'muted', dur: '11s', delay: '.6s' },
 ]
 
 // Scripted lines for the hero terminal typing animation.

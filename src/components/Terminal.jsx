@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { terminalLines } from '../data'
 
-// Typewriter terminal: types each scripted line char-by-char, pauses, then
-// loops from the top. Ported from the source design's _initTerminal().
+// Typewriter terminal: types each scripted line char-by-char, once, then
+// rests on an empty prompt. Ported from the source design's _initTerminal().
 export default function Terminal() {
   const [done, setDone] = useState([]) // fully-typed lines: { s, c }
   const [current, setCurrent] = useState(null) // line being typed: { s, c }
@@ -15,12 +15,8 @@ export default function Terminal() {
 
     const run = () => {
       if (li >= terminalLines.length) {
-        timer.current = setTimeout(() => {
-          setDone([])
-          setCurrent(null)
-          li = 0
-          run()
-        }, 3000)
+        // Finished: leave the session on screen and rest on a fresh prompt.
+        setCurrent({ s: '$ ', c: 'cmd' })
         return
       }
       const spec = terminalLines[li]
@@ -62,10 +58,10 @@ export default function Terminal() {
             {line.s}
           </div>
         ))}
-        {current && (
-          <div className={`term__line term__line--${current.c}`}>{current.s}</div>
-        )}
-        <span className="term__cursor" aria-hidden="true" />
+        <div className={`term__line term__line--${current ? current.c : 'cmd'}`}>
+          {current ? current.s : ''}
+          <span className="term__cursor" aria-hidden="true" />
+        </div>
       </div>
     </div>
   )

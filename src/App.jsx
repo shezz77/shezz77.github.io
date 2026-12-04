@@ -8,6 +8,7 @@ import Work from './components/Work'
 import Book from './components/Book'
 import Skills from './components/Skills'
 import Why from './components/Why'
+import Notes from './components/Notes'
 import Scope from './components/Scope'
 import Contact from './components/Contact'
 
@@ -24,6 +25,7 @@ export default function App() {
       <Book />
       <Skills />
       <Why />
+      <Notes />
       <Scope />
       <Contact />
     </div>

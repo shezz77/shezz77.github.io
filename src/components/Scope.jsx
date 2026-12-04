@@ -252,7 +252,7 @@ export default function Scope() {
   return (
     <section id="scope" className="section">
       <Reveal className="section__head">
-        <div className="kicker">07 — Scope your project</div>
+        <div className="kicker">08 — Scope your project</div>
         <h2 className="section__title">Get a first scope in a minute.</h2>
         <p className="section__lead">
           Six quick questions. You get the first-pass scope I'd sketch after an intro call: an
@@ -275,7 +275,7 @@ export default function Scope() {
             ))}
             <div className="scope__row">
               <button type="submit" className="btn-primary" disabled={!ready}>
-                Build my scope →
+                Build my scope <span className="arr" aria-hidden="true">→</span>
               </button>
               {!ready && (
                 <span className="scope__small">

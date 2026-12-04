@@ -153,6 +153,7 @@ export function useWeaveMesh() {
     host.addEventListener('mousemove', onMove)
     host.addEventListener('mouseleave', onLeave)
 
+    let io = null
     if (prefersReduced) {
       paint(false) // single static frame (base grid only)
     } else {
@@ -160,10 +161,25 @@ export function useWeaveMesh() {
         paint(true)
         raf = requestAnimationFrame(draw)
       }
-      draw()
+      const start = () => {
+        if (!raf) draw()
+      }
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf)
+        raf = null
+      }
+      // Only paint while the hero is on screen; the loop otherwise runs for
+      // the whole visit behind eight sections nobody can see it through.
+      if (typeof IntersectionObserver === 'undefined') {
+        start()
+      } else {
+        io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()))
+        io.observe(host)
+      }
     }
 
     return () => {
+      if (io) io.disconnect()
       if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       host.removeEventListener('mousemove', onMove)
